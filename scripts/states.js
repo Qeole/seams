@@ -1,5 +1,23 @@
 /* SPDX-License-Identifier: MIT */
 
+// Patchwork's REST API does not list the states: use the common ones.
+export const KnownStates = [
+    "new",
+    "under-review",
+    "accepted",
+    "rejected",
+    "rfc",
+    "not-applicable",
+    "changes-requested",
+    "awaiting-upstream",
+    "superseded",
+    "deferred",
+    "mainlined",
+    "queued",
+    "needs-ack",
+    "handled-elsewhere",
+];
+
 export function getStateColor (state) {
     let color = "black";
 

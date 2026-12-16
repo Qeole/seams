@@ -48,7 +48,9 @@ patch, as retrieved from Patchwork.
 On clicking the button, a panel appears and displays:
 
 - The name of the Patchwork project for the patch.
-- The state of the patch (for example, `new`, `superseded`, `accepted`).
+- The state of the patch (for example, `new`, `superseded`, `accepted`). If an
+  API token is set for the Patchwork instance, the state can be changed from a
+  drop-down list (see below).
 - The state of CI checks, with expandable details if any. Click to load and
   expand the details.
 - Links to the Patchwork pages for the patch and the series to which it
@@ -65,6 +67,12 @@ when the add-on fails to retrieve metadata from Patchwork.
 The Patchwork instance(s) to use is configurable via the “Preferences” tab for
 the add-on. It defaults to the [Linux Patchwork
 instance](https://patchwork.kernel.org/).
+
+To change the state of the patches, set an API token for the Patchwork instance
+in the “Preferences” tab. The token is available from your profile page on the
+Patchwork instance, and the related account must be a maintainer of the
+project. Note that this token is stored in plain text in the Thunderbird
+profile.
 
 ## Internals
 
