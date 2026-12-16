@@ -2,7 +2,7 @@
 
 import { getDisplayOpts } from "../scripts/options.js";
 import { getCheckDetails } from "../scripts/requests.js";
-import { getCheckResultColor, getStateColor } from "../scripts/states.js";
+import { getCheckResultColor, getStateColor, KnownStates } from "../scripts/states.js";
 
 const metadataValues = {
     "popup-project": "projectName",
@@ -119,6 +119,52 @@ function updateCommandsWidth () {
     rule.style.width = fold.open ? commandWidth : initCommandWidth;
 }
 
+function setupStateSelect (currentState) {
+    const select = document.getElementById("popup-state-select");
+    const states = KnownStates.includes(currentState)
+        ? KnownStates
+        : [currentState, ...KnownStates];
+
+    for (const state of states) {
+        const option = document.createElement("OPTION");
+        option.value = state;
+        option.textContent = state;
+        select.appendChild(option);
+    }
+    select.value = currentState;
+    select.dataset.current = currentState;
+
+    document.getElementById("popup-state").hidden = true;
+    select.hidden = false;
+    select.addEventListener("change", changeState);
+}
+
+async function changeState () {
+    const select = this;
+    const status = document.getElementById("popup-state-status");
+
+    select.disabled = true;
+    status.style.color = "";
+    status.textContent = "Updating…";
+
+    const res = await browser.runtime.sendMessage({
+        cmd: "setState",
+        state: select.value,
+    });
+
+    if (res?.state) {
+        select.value = res.state;
+        select.dataset.current = res.state;
+        status.textContent = "Updated";
+    } else {
+        select.value = select.dataset.current;
+        status.style.color = "red";
+        status.textContent = `Failed: ${res?.error ?? "unknown error"}`;
+    }
+    document.getElementById("popup-state-dot").style.color = getStateColor(select.value);
+    select.disabled = false;
+}
+
 // Not tested yet: It appears even lone patches are part of a series.
 function deleteSeries () {
     const seriesItems = document.getElementsByClassName("series");
@@ -167,6 +213,10 @@ async function updatePopup (msg) {
 
     const stateDot = document.getElementById("popup-state-dot");
     stateDot.style.color = getStateColor(msg.state);
+
+    if (msg.state && msg.canUpdateState) {
+        setupStateSelect(msg.state);
+    }
 
     // Checks.
 
