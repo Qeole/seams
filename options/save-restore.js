@@ -7,6 +7,7 @@ const AddonName = browser.runtime.getManifest().name;
 const patchworkTextOptionMap = {
     ".patchwork-api-server": "APIServer",
     ".patchwork-ml-string": "mailingListString",
+    ".patchwork-project": "project",
 };
 
 const displayCheckOptionMap = {
@@ -113,7 +114,7 @@ function addInstanceBlock () {
 
 function fillInstance (block, option) {
     for (const className in patchworkTextOptionMap) {
-        block.querySelector(className).value = option[patchworkTextOptionMap[className]];
+        block.querySelector(className).value = option[patchworkTextOptionMap[className]] ?? "";
     }
 }
 

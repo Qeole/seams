@@ -11,19 +11,20 @@ function hasSubstring (array, substr) {
     return false;
 };
 
-export async function findPatchworkInstance (message, msgFull) {
+// Return the instances matching the message, in the order of the options.
+export async function findPatchworkInstances (message, msgFull) {
     // Check this was sent to a kernel mailing list.
     // We could maybe use a specific header with the mailing list ID instead,
     // but I am not sure that tools like l2md
     // (https://git.kernel.org/pub/scm/linux/kernel/git/dborkman/l2md.git/) set
     // them.
     const patchworks = await getPatchworks();
-    let patchwork;
+    const matches = [];
     for (const instance of patchworks) {
         if (hasSubstring(message.recipients, instance.mailingListString) ||
             hasSubstring(message.ccList, instance.mailingListString)) {
-            patchwork = instance;
-            break;
+            matches.push(instance);
+            continue;
         }
         // Fallback: Check raw headers directly for NNTP support.
         // MessageHeader object may not provide recipients/ccList correctly
@@ -32,12 +33,8 @@ export async function findPatchworkInstance (message, msgFull) {
         const ccHeader = msgFull.headers?.["cc"] || [];
         if (hasSubstring(toHeader, instance.mailingListString) ||
             hasSubstring(ccHeader, instance.mailingListString)) {
-            patchwork = instance;
-            break;
+            matches.push(instance);
         }
-    }
-    if (!patchwork) {
-        return null;
     }
 
     // Check this was sent with git-email.
@@ -46,5 +43,5 @@ export async function findPatchworkInstance (message, msgFull) {
     // if (!(msgFull.headers["x-mailer"]?.[0].indexOf("git-send-email") >= 0))
     //     return false;
 
-    return patchwork;
+    return matches;
 }

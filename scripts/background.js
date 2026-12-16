@@ -2,7 +2,7 @@
 
 import { getPatchInfo } from "./requests.js";
 import { getStateColor } from "./states.js";
-import { findPatchworkInstance } from "./patches.js";
+import { findPatchworkInstances } from "./patches.js";
 import { enableCurrentTab, disableCurrentTab } from "./tabs.js";
 
 let patchMetaData = {};
@@ -41,8 +41,8 @@ async function updateActionForMsg (tab, message) {
 
     clearActionBadge();
 
-    const patchwork = await findPatchworkInstance(message, msgFull);
-    if (!patchwork) {
+    const patchworks = await findPatchworkInstances(message, msgFull);
+    if (!patchworks.length) {
         disableCurrentTab();
         return;
     }
@@ -53,7 +53,12 @@ async function updateActionForMsg (tab, message) {
     // message.subject trims the "Re: " prefix, get real subject from msgFull.
     const subject = msgFull.headers.subject[0];
 
-    patchMetaData = await getPatchInfo(patchwork, msgId, coverLetterRegex.test(subject));
+    for (const patchwork of patchworks) {
+        patchMetaData = await getPatchInfo(patchwork, msgId, coverLetterRegex.test(subject));
+        if (patchMetaData) {
+            break;
+        }
+    }
 
     // If we failed to get information for this patch, disable the button.
     if (!patchMetaData) {

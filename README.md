@@ -87,10 +87,13 @@ such as the state of a patch or the results for the checks are not available
 (because not relevant) and hence not displayed.
 
 If several Patchwork instances are configured, and the message matches the
-pattern for several of them, the first one matching (as per the order in which
-instances are defined in the “Preferences” tab) is considered for retrieving
-and printing information related to the patch. Other matching instances are
-ignored.
+pattern for several of them, they are tried in the order in which they are
+defined in the “Preferences” tab, until information related to the patch is
+found.
+
+When a patch is sent to several projects hosted on the same Patchwork instance,
+an optional project name can be set for the instance (for example,
+`netdevbpf`), to only consider the patch from that project.
 
 ## Disclaimer
 
