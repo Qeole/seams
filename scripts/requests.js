@@ -65,9 +65,7 @@ export async function getPatchInfo (patchwork, msgId, isCoverLetter) {
         info.checkUrl = patch.checks;
     }
     if (patch.series?.[0]) {
-        // Append fields to query string to make sure we do not filter on
-        // status and archived state, or the search may fail.
-        info.seriesUrl = patch.series[0].web_url + "&state=*&archive=both";
+        info.seriesUrl = patch.series[0].web_url;
         info.seriesId = patch.series[0].id;
         info.seriesMbox = patch.series[0].mbox;
     }
