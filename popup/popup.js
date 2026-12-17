@@ -39,6 +39,11 @@ let commandWidth = initCommandWidth;
 
 let checkUrl;
 
+// Use the variants defined in the popup CSS, adapted to the light/dark theme.
+function themed (color) {
+    return `var(--popup-${color})`;
+}
+
 function copy () {
     const node = this;
     const content = this.innerHTML;
@@ -81,7 +86,7 @@ function addCheckDetailRow (step) {
 
     const check = document.createElement("TD");
     check.textContent = step.state;
-    check.style.color = getCheckResultColor(step.state);
+    check.style.color = themed(getCheckResultColor(step.state));
     row.appendChild(check);
 
     const description = document.createElement("TD");
@@ -166,13 +171,13 @@ async function updatePopup (msg) {
     }
 
     const stateDot = document.getElementById("popup-state-dot");
-    stateDot.style.color = getStateColor(msg.state);
+    stateDot.style.color = themed(getStateColor(msg.state));
 
     // Checks.
 
     if (displayOpts.checks) {
         const checkDot = document.getElementById("popup-check-dot");
-        checkDot.style.color = getCheckResultColor(msg.checkResult);
+        checkDot.style.color = themed(getCheckResultColor(msg.checkResult));
 
         const checkDetailsBlock = document.getElementById("popup-check-details-block");
         if (msg.checkResult === "pending") {
