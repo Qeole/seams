@@ -435,27 +435,11 @@ html|a:hover:active,
 /* Checkboxes and radio buttons */
 
 html|input[type="checkbox"] {
-  appearance: none;
+  color-scheme: light dark;
   width: 20px;
   height: 20px;
-  padding: 1px;
-  border: 1px solid var(--in-content-box-border-color);
-  border-radius: 2px;
   margin: 0;
   margin-inline-end: 10px;
-  background-color: var(--in-content-box-background);
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-html|input[type="checkbox"]:not(:disabled):hover {
-  border-color: var(--in-content-border-focus);
-}
-
-html|input[type="checkbox"]:checked {
-  background-image: url("chrome://global/skin/icons/check.svg");
-  -moz-context-properties: fill;
-  fill: #2292d0;
 }
 
 html|input[type="checkbox"]:disabled {
