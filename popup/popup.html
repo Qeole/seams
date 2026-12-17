@@ -5,13 +5,23 @@
         <meta charset="utf-8">
         <script type="module" src="popup.js"></script>
         <style id="popup-style">
+            :root {
+                color-scheme: light dark;
+                /* Names should match the colors from scripts/states.js. */
+                --popup-black: light-dark(black, #fbfbfe);
+                --popup-blue: light-dark(blue, #6ab0ff);
+                --popup-green: light-dark(green, #5fd068);
+                --popup-orange: orange;
+                --popup-purple: light-dark(purple, #c58af9);
+                --popup-red: light-dark(red, #ff7070);
+            }
             .section:first-child {
                 margin-top: 1ex;
             }
             .section {
                 margin: 0 1ex 1ex;
                 padding: 1ex;
-                background-color: rgb(239, 240, 241);
+                background-color: light-dark(rgb(239, 240, 241), #2b2a33);
             }
             .title {
                 font-weight: bold;
@@ -29,12 +39,12 @@
                 margin-bottom: 1ex;
                 font-weight: bold;
                 font-size: small;
-                color: rgb(66, 68, 70);
+                color: light-dark(rgb(66, 68, 70), #cfcfd8);
             }
             .help-note {
                 font-size: smaller;
                 font-weight: normal;
-                color: grey;
+                color: light-dark(grey, #a0a0a8);
             }
             ul {
                 padding-left: 2em;
@@ -58,7 +68,7 @@
             }
             .shell-cmd:before {
                 content: "$";
-                color: black;
+                color: var(--popup-black);
                 font: smaller;
                 font-family: monospace;
                 font-size: smaller;
@@ -74,7 +84,7 @@
                 font-size: small;
             }
             th, tr:hover {
-                background-color: rgb(217, 217, 218);
+                background-color: light-dark(rgb(217, 217, 218), #42414d);
             }
         </style>
     </head>
