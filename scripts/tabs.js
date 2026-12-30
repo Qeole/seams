@@ -2,7 +2,8 @@
 
 const AddonName = browser.runtime.getManifest().name;
 
-async function getCurrentTabId () {
+// When called from a popup, this is the tab for which the popup was opened.
+export async function getCurrentTabId () {
     const tabs = await browser.tabs.query({
         active: true,
         currentWindow: true,
@@ -13,14 +14,4 @@ async function getCurrentTabId () {
     }
 
     return tabs[0].id;
-}
-
-export async function enableCurrentTab () {
-    const id = await getCurrentTabId();
-    browser.messageDisplayAction.enable(id);
-}
-
-export async function disableCurrentTab () {
-    const id = await getCurrentTabId();
-    browser.messageDisplayAction.disable(id);
 }
