@@ -30,7 +30,7 @@
             label code {
                 margin-right: .5em;
             }
-            input[type="text"] {
+            input[type="text"], input[type="password"] {
                 flex: 1;
                 margin-left: 1em;
             }
@@ -72,6 +72,19 @@
                 with a match are considered as patches for this instance, and
                 trigger information request to the API server.<br />
                 For example: <code>@vger.kernel.org</code>
+            </span>
+            </p>
+
+            <p>
+            <label class="text-label">
+                <b>API token (optional)</b>
+                <input class="patchwork-api-token" type="password" autocomplete="off"/>
+            </label>
+            <span class="help-message">
+                Token used to change the state of the patches, available from
+                your profile page on the Patchwork instance. Your account must
+                be a maintainer of the project. Note that the token is stored
+                <em>in plain text</em> in the Thunderbird profile.
             </span>
             </p>
         </fieldset>

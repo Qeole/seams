@@ -73,6 +73,35 @@ export async function getPatchInfo (patchwork, msgId, isCoverLetter) {
     return info;
 }
 
+// Returns the new state on success; throws an Error with a readable message otherwise.
+export async function setPatchState (patchwork, patchId, state) {
+    const headers = new Headers({
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        "User-Agent": "tb-seams-addon/1.0 (qeole@outlook.com)",
+        Authorization: `Token ${patchwork.APIToken}`,
+    });
+
+    const resp = await fetch(`${patchwork.APIServer}/patches/${patchId}/`, {
+        method: "PATCH",
+        headers,
+        body: JSON.stringify({ state }),
+    });
+    const data = await resp.json().catch(() => null);
+
+    if (!resp.ok) {
+        let reason = `${resp.status} ${resp.statusText}`;
+        if (data?.detail) {
+            reason = data.detail;
+        } else if (data) {
+            reason = Object.values(data).flat().join(" ");
+        }
+        throw new Error(reason);
+    }
+
+    return data.state;
+}
+
 export async function getCheckDetails (url) {
     const data = await sendReq(url);
     if (!data || !data[0]) {

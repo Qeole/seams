@@ -11,6 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
     for (const input of inputs) {
         switch (input.type) {
         case "text":
+        case "password":
             input.addEventListener("change", (e) => {
                 prefs.savePatchworkTextOptions(e);
             });
