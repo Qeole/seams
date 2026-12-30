@@ -3,6 +3,7 @@
 import { getDisplayOpts } from "../scripts/options.js";
 import { getCheckDetails } from "../scripts/requests.js";
 import { getCheckResultColor, getStateColor } from "../scripts/states.js";
+import { getCurrentTabId } from "../scripts/tabs.js";
 
 const metadataValues = {
     "popup-project": "projectName",
@@ -227,10 +228,17 @@ async function updatePopup (msg) {
     }
 }
 
-function init () {
-    browser.runtime.sendMessage({
+async function init () {
+    const msg = await browser.runtime.sendMessage({
         cmd: "pleaseGiveTheData",
+        tabId: await getCurrentTabId(),
     });
+    // The popup was opened before we knew that there is nothing to display.
+    if (!msg) {
+        window.close();
+        return;
+    }
+    await updatePopup(msg);
 }
 
 // It is not allowed to call JavaScript from the HTML page, so we add listeners
@@ -242,10 +250,6 @@ for (const className in applyLinks) {
     }
 }
 
-// Add a listener to receive the answer from background script and process the
-// patch metadata.
-browser.runtime.onMessage.addListener(updatePopup);
-
-// When action button is clicked and popup opens, asked for patch info to
-// background script.
+// When action button is clicked and popup opens, ask the background script for
+// patch info for the current tab, and process the answer.
 init();
