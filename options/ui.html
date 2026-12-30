@@ -74,6 +74,19 @@
                 For example: <code>@vger.kernel.org</code>
             </span>
             </p>
+
+            <p>
+            <label class="text-label">
+                <b>Patchwork project (optional)</b>
+                <input class="patchwork-project" type="text"/>
+            </label>
+            <span class="help-message">
+                Restrict the search to this project, useful when patches are
+                sent to several projects of the same instance. Use the short
+                name from the project URL.<br />
+                For example: <code>netdevbpf</code>
+            </span>
+            </p>
         </fieldset>
 
         <p>
@@ -88,7 +101,8 @@
             <br /><br />
             If a message matches the pattern for several projects, the add-on
             retrieves information for the <em>first matching project</em> (as
-            per the order in which they are defined above in this page).
+            per the order in which they are defined above in this page). If the
+            patch is not found there, the next matching project is tried.
         </span>
         </p>
 

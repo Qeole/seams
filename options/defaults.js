@@ -5,6 +5,7 @@ const DefaultOptions = {
         {
             APIServer: "https://patchwork.kernel.org/api/1.2",
             mailingListString: "@vger.kernel.org",
+            project: "",
         },
     ],
     display: {

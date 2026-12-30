@@ -33,6 +33,9 @@ export async function getPatchInfo (patchwork, msgId, isCoverLetter) {
         requestPath = "/covers";
     }
     requestPath += `/?msgid=${msgId}`;
+    if (patchwork.project) {
+        requestPath += `&project=${encodeURIComponent(patchwork.project)}`;
+    }
 
     const data = await sendReqForPath(patchwork, requestPath);
     if (!data || !data[0]) {
